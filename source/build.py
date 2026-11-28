@@ -454,9 +454,39 @@ def main():
 <p class="fine">We use these details to reply to you and to put you in touch with a local taxi firm. See our <a href="/privacy/">Privacy Policy</a>.</p>
 </form>
 <p>Rather write to us? Email <a href="mailto:{EMAIL}?subject=Taxis%20on%20account">{EMAIL}</a>.</p>
+
+<h2 id="advertise">Advertise in the ThumbiT app</h2>
+<p>Local businesses can have a short advert on the home screen of the ThumbiT passenger app: your name, one line about an offer, and your website or phone number. Tell us what you'd like shown. We check every advert before it appears, and we'll reply by email.</p>
+<form class="ask" method="post" action="{PARTNER_REQUEST_URL}">
+<input type="hidden" name="kind" value="advert">
+<label for="ad_business_name">Business name <small>(as it should appear)</small></label>
+<input id="ad_business_name" name="business_name" type="text" required minlength="2" maxlength="60" autocomplete="organization">
+<label for="ad_offer">Your offer, in one line <small>(for example, 10% off Sunday lunch)</small></label>
+<input id="ad_offer" name="offer" type="text" maxlength="120">
+<label for="ad_site">Your website <small>(where a tap should go)</small></label>
+<input id="ad_site" name="site" type="text" maxlength="300" inputmode="url" autocomplete="url">
+<div class="pair">
+<div><label for="ad_contact_name">Your name</label>
+<input id="ad_contact_name" name="contact_name" type="text" required minlength="2" maxlength="120" autocomplete="name"></div>
+<div><label for="ad_town">Town or postcode</label>
+<input id="ad_town" name="town" type="text" required minlength="2" maxlength="120" autocomplete="postal-code"></div>
+</div>
+<div class="pair">
+<div><label for="ad_email">Email</label>
+<input id="ad_email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+<div><label for="ad_phone">Phone <small>(shown on the advert if you give one)</small></label>
+<input id="ad_phone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+</div>
+<label for="ad_message">Anything we should know</label>
+<textarea id="ad_message" name="message" maxlength="1000"></textarea>
+<div class="trap" aria-hidden="true"><label for="ad_website">Leave this box empty</label><input id="ad_website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Send my advert</button>
+<p class="fine">We use these details to reply to you and to prepare your advert. See our <a href="/privacy/">Privacy Policy</a>.</p>
+</form>
 """
     write("partners/index.html", page("/partners/", "Taxis on account for hotels and venues", partners_page, "Hotels, venues, schools and care homes: book licensed local taxis on account from one page, with one invoice from the taxi firm."))
     write("partners/thanks/index.html", page("/partners/thanks/", "Request sent", f'<h1>Thank you. Your request is with us.</h1><p class="lead">We\'ll reply by email and put you in touch with a local taxi firm.</p><p>If it\'s urgent, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p><p><a class="cta secondary" href="/partners/">Back to the page</a></p>', "Your request for a ThumbiT partner account has been sent."))
+    write("partners/advert-sent/index.html", page("/partners/advert-sent/", "Advert sent", f'<h1>Thank you. Your advert is with us.</h1><p class="lead">We check every advert before it appears in the app, and we\'ll reply by email.</p><p>If it\'s urgent, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p><p><a class="cta secondary" href="/partners/">Back to the page</a></p>', "Your advert for the ThumbiT passenger app has been sent."))
     write("partners/sorry/index.html", page("/partners/sorry/", "Request not sent", f'<h1>That didn\'t go through.</h1><p class="lead">Please check the business name, your name, your town and your email address, then try again.</p><p><a class="cta" href="/partners/#ask">Try again</a></p><p>Or email <a href="mailto:{EMAIL}?subject=Taxis%20on%20account">{EMAIL}</a> and we\'ll set it up from there.</p>', "Your request for a ThumbiT partner account was not sent."))
 
     write("404.html", page("/404", "Page not found", '<h1>Page not found</h1><p class="lead">Sorry, that page doesn\'t exist.</p><p><a class="cta" href="/">Go to the home page</a></p>', "Page not found"))

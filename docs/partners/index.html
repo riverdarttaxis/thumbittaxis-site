@@ -132,6 +132,35 @@ footer a{color:var(--muted)}
 </form>
 <p>Rather write to us? Email <a href="mailto:support@thumbittaxis.com?subject=Taxis%20on%20account">support@thumbittaxis.com</a>.</p>
 
+<h2 id="advertise">Advertise in the ThumbiT app</h2>
+<p>Local businesses can have a short advert on the home screen of the ThumbiT passenger app: your name, one line about an offer, and your website or phone number. Tell us what you'd like shown. We check every advert before it appears, and we'll reply by email.</p>
+<form class="ask" method="post" action="https://hcbcsboitgzycyygwrvx.supabase.co/functions/v1/partner-request">
+<input type="hidden" name="kind" value="advert">
+<label for="ad_business_name">Business name <small>(as it should appear)</small></label>
+<input id="ad_business_name" name="business_name" type="text" required minlength="2" maxlength="60" autocomplete="organization">
+<label for="ad_offer">Your offer, in one line <small>(for example, 10% off Sunday lunch)</small></label>
+<input id="ad_offer" name="offer" type="text" maxlength="120">
+<label for="ad_site">Your website <small>(where a tap should go)</small></label>
+<input id="ad_site" name="site" type="text" maxlength="300" inputmode="url" autocomplete="url">
+<div class="pair">
+<div><label for="ad_contact_name">Your name</label>
+<input id="ad_contact_name" name="contact_name" type="text" required minlength="2" maxlength="120" autocomplete="name"></div>
+<div><label for="ad_town">Town or postcode</label>
+<input id="ad_town" name="town" type="text" required minlength="2" maxlength="120" autocomplete="postal-code"></div>
+</div>
+<div class="pair">
+<div><label for="ad_email">Email</label>
+<input id="ad_email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+<div><label for="ad_phone">Phone <small>(shown on the advert if you give one)</small></label>
+<input id="ad_phone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+</div>
+<label for="ad_message">Anything we should know</label>
+<textarea id="ad_message" name="message" maxlength="1000"></textarea>
+<div class="trap" aria-hidden="true"><label for="ad_website">Leave this box empty</label><input id="ad_website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Send my advert</button>
+<p class="fine">We use these details to reply to you and to prepare your advert. See our <a href="/privacy/">Privacy Policy</a>.</p>
+</form>
+
 </main>
 <footer><div class="bar">
 <div>ThumbiT is a booking app run by Michael Binmore-May, trading as ThumbiT. Journeys are provided by independent, licensed taxi and private hire firms.</div>
