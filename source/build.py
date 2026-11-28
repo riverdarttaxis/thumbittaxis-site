@@ -25,6 +25,11 @@ APP_STORE_URL = "https://apps.apple.com/gb/app/thumbit-taxis/id6822330519"
 PLAY_STORE_URL = ""  # "https://play.google.com/store/apps/details?id=com.thumbit.passenger" once live
 BOOK_ONLINE_URL = "https://dispatch.thumbittaxis.com/book"
 
+# The "Request an account" form on /partners/ posts here (a plain web form: no script). The
+# function saves the request for ThumbiT and sends the browser on to /partners/thanks/.
+PARTNER_REQUEST_URL = "https://hcbcsboitgzycyygwrvx.supabase.co/functions/v1/partner-request"
+PARTNER_SIGN_IN_URL = "https://dispatch.thumbittaxis.com/partner-account"
+
 CSS = """
 :root{--bg:#F8F8F5;--surface:#FFFFFF;--ink:#14213D;--muted:#5B6275;--line:#E4E4DE;
 --amber:#FFB703;--amber-ink:#8A5300;--graphite:#0C0D10;--soft:#FFF4D6}
@@ -68,12 +73,28 @@ summary{cursor:pointer;font-weight:700}
 details p{margin:10px 0 2px}
 .note{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;position:relative;padding:14px 0 14px 52px;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(step);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--amber);color:#14213D;font-weight:800;display:grid;place-items:center}
+.steps strong{display:block}
+.steps span{color:var(--muted);font-size:16px}
+.ask{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0 8px}
+.ask label{display:block;font-weight:700;font-size:15px;margin:14px 0 4px}
+.ask label small{font-weight:400;color:var(--muted)}
+.ask input,.ask textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.ask input:focus-visible,.ask textarea:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.ask textarea{min-height:96px;resize:vertical}
+.ask button{font:inherit;font-weight:800;background:var(--amber);color:#14213D;border:0;border-radius:14px;padding:14px 22px;margin-top:18px;cursor:pointer;width:100%}
+.ask .fine{font-size:14px;color:var(--muted);margin:12px 0 0}
+.ask .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (min-width:620px){.ask .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.ask button{width:auto}}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .bar{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 16px 32px}
 footer a{color:var(--muted)}
 """
 
-NAV = [("/", "Home"), ("/executive/", "Executive"), ("/support/", "Help"), ("/terms/", "Passenger Terms"), ("/privacy/", "Privacy")]
+NAV = [("/", "Home"), ("/executive/", "Executive"), ("/partners/", "Hotels & venues"), ("/support/", "Help"), ("/terms/", "Passenger Terms"), ("/privacy/", "Privacy")]
 
 
 def page(path, title, body, description):
@@ -382,6 +403,61 @@ def main():
     write("app/index.html", page("/app/", "Get the app", app_page, "Get the ThumbiT taxi app for iPhone or Android, or book online."))
 
     write("executive/index.html", executive_page())
+
+    # Hotels, venues, schools and care homes: taxis on account. The form is a plain web form (no
+    # script); the box named "website" is hidden from people and only ever filled in by robots.
+    partners_page = f"""
+<h1>Taxis on account for your guests</h1>
+<p class="lead">Hotels, venues, schools and care homes book licensed local taxis from one page, and get one invoice from the taxi firm. No app to install and no card to hand over.</p>
+<p><a class="cta" href="#ask">Request an account</a><a class="cta secondary" href="{PARTNER_SIGN_IN_URL}">Partner sign in</a></p>
+
+<h2>How it works</h2>
+<ol class="steps">
+<li><strong>Ask for an account</strong><span>Fill in the short form on this page. It takes a minute.</span></li>
+<li><strong>A local firm sets you up</strong><span>We put you in touch with a licensed taxi firm near you. They open your account and send you your own booking page.</span></li>
+<li><strong>Book from your page</strong><span>Type the guest's name, where from, where to, the date and time, and your own reference if you use one. There is no sign-in and nothing to pay.</span></li>
+<li><strong>One invoice from the firm</strong><span>The firm invoices you for the journeys on your account. You can see every invoice, and what is owing, on one page.</span></li>
+</ol>
+
+<h2>What you can count on</h2>
+<div class="cards">
+<div class="card"><h3>Your guest isn't asked to pay</h3><p>The driver's job says the journey is on your account, so no money changes hands in the car.</p></div>
+<div class="card"><h3>Your own reference</h3><p>Add a room number, an order number or a name to each booking. It appears on your invoice.</p></div>
+<div class="card"><h3>Licensed local firms</h3><p>Every journey is with a licensed taxi or private hire firm and a licensed driver.</p></div>
+<div class="card"><h3>No password to remember</h3><p>To see your invoices you sign in with a link we email you.</p></div>
+</div>
+
+<div class="note"><strong>Who you pay.</strong> The taxi firm does the journeys, so the taxi firm invoices you and you pay the firm directly. ThumbiT is the booking system that connects you. A partner account costs you nothing, and ThumbiT never handles your money.</div>
+
+<h2 id="ask">Request an account</h2>
+<form class="ask" method="post" action="{PARTNER_REQUEST_URL}">
+<label for="business_name">Business name</label>
+<input id="business_name" name="business_name" type="text" required minlength="2" maxlength="120" autocomplete="organization">
+<div class="pair">
+<div><label for="contact_name">Your name</label>
+<input id="contact_name" name="contact_name" type="text" required minlength="2" maxlength="120" autocomplete="name"></div>
+<div><label for="town">Town or postcode</label>
+<input id="town" name="town" type="text" required minlength="2" maxlength="120" autocomplete="postal-code"></div>
+</div>
+<div class="pair">
+<div><label for="email">Email</label>
+<input id="email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+<div><label for="phone">Phone <small>(if you'd like a call)</small></label>
+<input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+</div>
+<label for="usual_firm">A taxi firm you already use <small>(if you have one)</small></label>
+<input id="usual_firm" name="usual_firm" type="text" maxlength="120">
+<label for="message">Anything we should know <small>(for example, how often you book)</small></label>
+<textarea id="message" name="message" maxlength="1000"></textarea>
+<div class="trap" aria-hidden="true"><label for="website">Leave this box empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Request an account</button>
+<p class="fine">We use these details to reply to you and to put you in touch with a local taxi firm. See our <a href="/privacy/">Privacy Policy</a>.</p>
+</form>
+<p>Rather write to us? Email <a href="mailto:{EMAIL}?subject=Taxis%20on%20account">{EMAIL}</a>.</p>
+"""
+    write("partners/index.html", page("/partners/", "Taxis on account for hotels and venues", partners_page, "Hotels, venues, schools and care homes: book licensed local taxis on account from one page, with one invoice from the taxi firm."))
+    write("partners/thanks/index.html", page("/partners/thanks/", "Request sent", f'<h1>Thank you. Your request is with us.</h1><p class="lead">We\'ll reply by email and put you in touch with a local taxi firm.</p><p>If it\'s urgent, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p><p><a class="cta secondary" href="/partners/">Back to the page</a></p>', "Your request for a ThumbiT partner account has been sent."))
+    write("partners/sorry/index.html", page("/partners/sorry/", "Request not sent", f'<h1>That didn\'t go through.</h1><p class="lead">Please check the business name, your name, your town and your email address, then try again.</p><p><a class="cta" href="/partners/#ask">Try again</a></p><p>Or email <a href="mailto:{EMAIL}?subject=Taxis%20on%20account">{EMAIL}</a> and we\'ll set it up from there.</p>', "Your request for a ThumbiT partner account was not sent."))
 
     write("404.html", page("/404", "Page not found", '<h1>Page not found</h1><p class="lead">Sorry, that page doesn\'t exist.</p><p><a class="cta" href="/">Go to the home page</a></p>', "Page not found"))
     write("CNAME", f"{DOMAIN}\n")
