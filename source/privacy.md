@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Last updated: 13 October 2026*
+*Last updated: 5 December 2026*
 
 ## 1. Who we are
 
@@ -31,7 +31,7 @@ We only collect what we need to book and run your taxi journeys.
 
 When you add someone else's details (a family member, carer or trusted contact), please make sure they're happy for you to do so.
 
-We do **not** collect your contacts, photos, health records, or your location in the background.
+We do **not** collect your contacts, photos, health records, or your location in the background. (Drivers using the separate ThumbiT Driver app are different: see "Drivers" in section 5.)
 
 ## 3. Who we share it with
 
@@ -75,6 +75,16 @@ We will only send you marketing messages if you have agreed to them, and you can
 
 **Location.** ThumbiT only asks for your location while you're using the app. It's used when you tap "use my location" for your pickup, and when you send an Emergency SOS. You can turn it off in your phone's settings and type your address instead.
 
+**Drivers (the ThumbiT Driver app).** This part is for licensed drivers, not passengers. While a driver is **online** in the ThumbiT Driver app, the app collects their phone's location, including in the background when the app is closed or the phone is locked. It stops as soon as they go offline. It is used to:
+
+- offer the driver nearby jobs and show their taxi firm where they are
+- show a passenger that their driver is on the way
+- add up **how far the driver has driven while online**, for mileage totals and an estimated carbon footprint
+
+For mileage, only the **distance** is kept: one total of miles for each driver for each day. The route, and the positions used to work it out, are not stored for this. The carbon footprint is those miles multiplied by the UK government's published figure for an average car of the vehicle's fuel (petrol, diesel, hybrid, plug-in hybrid or electric), so it is an estimate.
+
+A driver sees their own mileage and carbon figures. Their taxi firm's office sees the figures for the drivers on its own fleet. ThumbiT sees the figures for all drivers so it can run and report on the service. One firm cannot see another firm's figures, and passengers never see them. A driver can stop this at any time by going offline or by turning off location for the app in their phone's settings, though the app cannot offer nearby jobs without it.
+
 **Payments.** Card payments are handled by Stripe on its secure page. Stripe saves your card so the late-cancellation fee can be taken if it applies, as explained before you pay. We see only the card type, the last 4 digits and whether a payment worked.
 
 **How long we keep it.**
@@ -86,6 +96,8 @@ We will only send you marketing messages if you have agreed to them, and you can
 | Text message logs | About 30 days |
 | Email delivery logs | About 3 months |
 | Complaints and lost property reports | 2 years after they're closed |
+| A driver's live position | Only while they are online; removed when they go offline |
+| Driver mileage totals (miles a day, no routes) | While the driver's account is open; erased with the account |
 
 **Outside the UK.** Some providers (Stripe, Twilio, Google, GitHub and parts of Supabase) process data in the United States. These transfers are protected by the UK Extension to the EU-US Data Privacy Framework and/or the ICO's International Data Transfer Addendum.
 
