@@ -1,10 +1,10 @@
 # Privacy Policy
 
-*Last updated: 5 December 2026*
+*Last updated: 1 January 2027*
 
 ## 1. Who we are
 
-ThumbiT is run by **Michael Binmore-May**, trading as ThumbiT, a sole trader in the United Kingdom. Michael is the data controller for the personal data ThumbiT collects. This means he decides how it is used and is responsible for keeping it safe.
+ThumbiT is run by **Clotted Code Ltd**, trading as ThumbiT, a company registered in England and Wales (company number 17638135), registered office 7 Croppins Close, Buckfastleigh, TQ11 0EY. Clotted Code Ltd is the data controller for the personal data ThumbiT collects. This means it decides how it is used and is responsible for keeping it safe.
 
 ThumbiT is a booking app. It is **not** a taxi firm. Your journey is provided by an independent, licensed taxi or private hire firm. ThumbiT Dispatch, our booking and dispatch system, sends your booking to local firms.
 
